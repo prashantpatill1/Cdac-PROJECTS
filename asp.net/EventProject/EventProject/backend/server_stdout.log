@@ -1,0 +1,129 @@
+Using launch settings from D:\final dotnet project\EventProject\EventProject\backend\Properties\launchSettings.json...
+Building...
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://localhost:8083
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: D:\final dotnet project\EventProject\EventProject\backend
+warn: Microsoft.EntityFrameworkCore.Model.Validation[30000]
+      No store type was specified for the decimal property 'Amount' on entity type 'Payment'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (32ms) [Parameters=[@__currentUserId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT DISTINCT [m].[ReceiverId]
+      FROM [Messages] AS [m]
+      WHERE [m].[SenderId] = @__currentUserId_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@__currentUserId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT DISTINCT [m].[SenderId]
+      FROM [Messages] AS [m]
+      WHERE [m].[ReceiverId] = @__currentUserId_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[@__allContactIds_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+      SELECT [u].[Id], [u].[Name], [u].[Role], [u].[Email]
+      FROM [Users] AS [u]
+      WHERE [u].[Id] IN (
+          SELECT [a].[value]
+          FROM OPENJSON(@__allContactIds_0) WITH ([value] int '$') AS [a]
+      )
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@__emailOrUsername_0='?' (Size = 4000), @__loginRequest_Password_1='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(2) [u].[Id], [u].[Email], [u].[Name], [u].[PasswordHash], [u].[Role]
+      FROM [Users] AS [u]
+      WHERE [u].[Email] = @__emailOrUsername_0 AND [u].[PasswordHash] = @__loginRequest_Password_1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@__userEmail_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+      SELECT [e].[Id]
+      FROM [Events] AS [e]
+      WHERE [e].[OwnerEmail] = @__userEmail_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (8ms) [Parameters=[@__myEventIds_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+      SELECT [e].[Id], [e].[AppliedDate], [e].[EventId], [e].[Status], [e].[VendorEmail], [e].[VendorId], [e].[VendorName], [e0].[Id], [e0].[Category], [e0].[Date], [e0].[Description], [e0].[Location], [e0].[OwnerEmail], [e0].[Status], [e0].[Title]
+      FROM [EventApplications] AS [e]
+      INNER JOIN [Events] AS [e0] ON [e].[EventId] = [e0].[Id]
+      WHERE [e].[EventId] IN (
+          SELECT [m].[value]
+          FROM OPENJSON(@__myEventIds_0) WITH ([value] int '$') AS [m]
+      )
+      ORDER BY [e].[Id] DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[@__userEmail_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+      SELECT [e].[Id], [e].[Category], [e].[Date], [e].[Description], [e].[Location], [e].[OwnerEmail], [e].[Status], [e].[Title], [e0].[Id], [e0].[AppliedDate], [e0].[EventId], [e0].[Status], [e0].[VendorEmail], [e0].[VendorId], [e0].[VendorName]
+      FROM [Events] AS [e]
+      LEFT JOIN [EventApplications] AS [e0] ON [e].[Id] = [e0].[EventId]
+      WHERE [e].[OwnerEmail] = @__userEmail_0
+      ORDER BY [e].[Id]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (8ms) [Parameters=[@__currentUserId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT DISTINCT [m].[ReceiverId]
+      FROM [Messages] AS [m]
+      WHERE [m].[SenderId] = @__currentUserId_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[@__currentUserId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT DISTINCT [m].[SenderId]
+      FROM [Messages] AS [m]
+      WHERE [m].[ReceiverId] = @__currentUserId_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (32ms) [Parameters=[@__allContactIds_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+      SELECT [u].[Id], [u].[Name], [u].[Role], [u].[Email]
+      FROM [Users] AS [u]
+      WHERE [u].[Id] IN (
+          SELECT [a].[value]
+          FROM OPENJSON(@__allContactIds_0) WITH ([value] int '$') AS [a]
+      )
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__currentUserId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT DISTINCT [m].[ReceiverId]
+      FROM [Messages] AS [m]
+      WHERE [m].[SenderId] = @__currentUserId_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__currentUserId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT DISTINCT [m].[SenderId]
+      FROM [Messages] AS [m]
+      WHERE [m].[ReceiverId] = @__currentUserId_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__allContactIds_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+      SELECT [u].[Id], [u].[Name], [u].[Role], [u].[Email]
+      FROM [Users] AS [u]
+      WHERE [u].[Id] IN (
+          SELECT [a].[value]
+          FROM OPENJSON(@__allContactIds_0) WITH ([value] int '$') AS [a]
+      )
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (7ms) [Parameters=[@__currentUserId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT DISTINCT [m].[ReceiverId]
+      FROM [Messages] AS [m]
+      WHERE [m].[SenderId] = @__currentUserId_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (9ms) [Parameters=[@__currentUserId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT DISTINCT [m].[SenderId]
+      FROM [Messages] AS [m]
+      WHERE [m].[ReceiverId] = @__currentUserId_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (9ms) [Parameters=[@__allContactIds_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+      SELECT [u].[Id], [u].[Name], [u].[Role], [u].[Email]
+      FROM [Users] AS [u]
+      WHERE [u].[Id] IN (
+          SELECT [a].[value]
+          FROM OPENJSON(@__allContactIds_0) WITH ([value] int '$') AS [a]
+      )
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__currentUserId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT DISTINCT [m].[ReceiverId]
+      FROM [Messages] AS [m]
+      WHERE [m].[SenderId] = @__currentUserId_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__currentUserId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT DISTINCT [m].[SenderId]
+      FROM [Messages] AS [m]
+      WHERE [m].[ReceiverId] = @__currentUserId_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@__allContactIds_0='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+      SELECT [u].[Id], [u].[Name], [u].[Role], [u].[Email]
+      FROM [Users] AS [u]
+      WHERE [u].[Id] IN (
+          SELECT [a].[value]
+          FROM OPENJSON(@__allContactIds_0) WITH ([value] int '$') AS [a]
+      )
